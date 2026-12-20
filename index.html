@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>כניסה לשירות - כביש6</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* RESET */
+        html, body, div, span, h1, h2, h3, p, a, img, form, label, input, select, button, header, footer, main, section {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            font-size: 100%;
+            vertical-align: baseline;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* VARIABLES - NEW NAMES */
+        :root {
+            --main-blue: #1a56db;
+            --deep-blue: #1e429f;
+            --light-blue: #3b82f6;
+            --warn-color: #f59e0b;
+            --ok-green: #10b981;
+            --err-red: #ef4444;
+            --page-bg: #f8fafc;
+            --surface: #ffffff;
+            --main-text: #1e293b;
+            --sub-text: #64748b;
+            --line-color: #e2e8f0;
+            --soft-shadow: 0 2px 4px rgba(0,0,0,0.06);
+            --mid-shadow: 0 8px 16px rgba(0,0,0,0.08);
+            --hard-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            --round-sm: 8px;
+            --round-md: 14px;
+            --round-lg: 18px;
+            --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--main-text);
+            min-block-size: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: clip;
+        }
+
+        /* TOP BANNER */
+        .top-banner {
+            position: relative;
+            block-size: 280px;
+            background: linear-gradient(160deg, var(--deep-blue) 0%, var(--main-blue) 45%, var(--light-blue) 100%);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .top-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('images/new_head.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25;
+            mix-blend-mode: soft-light;
+            z-index: 1;
+        }
+
+        .dot-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.12) 1.5px, transparent 0);
+            background-size: 32px 32px;
+            z-index: 2;
+        }
+
+        .logo-wrap {
+            position: absolute;
+            inset-block-start: 22px;
+            inset-inline-end: 22px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: enterFromRight 0.9s var(--ease-out);
+        }
+
+        .logo-wrap img {
+            inline-size: 54px;
+            block-size: auto;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.35));
+            transition: transform 0.3s var(--ease-out);
+        }
+
+        .logo-wrap img:hover {
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        /* CENTER AREA */
+        .center-wrap {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 0 18px;
+            margin-block-start: -110px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .main-box {
+            background: var(--surface);
+            border-radius: var(--round-lg);
+            box-shadow: var(--hard-shadow);
+            overflow: hidden;
+            inline-size: 100%;
+            max-inline-size: 880px;
+            display: flex;
+            flex-direction: column;
+            animation: riseUp 0.7s 0.15s var(--ease-out) both;
+        }
+
+        @media (min-width: 769px) {
+            .main-box {
+                flex-direction: row;
+            }
+        }
+
+        /* SIDE PANEL */
+        .side-panel {
+            background: linear-gradient(170deg, #eef2f7 0%, #d9e0ec 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 22px 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .side-panel .orb-1 {
+            position: absolute;
+            inline-size: 180px;
+            block-size: 180px;
+            background: var(--main-blue);
+            border-radius: 50%;
+            opacity: 0.04;
+            inset-block-start: -40px;
+            inset-inline-start: -40px;
+        }
+
+        .side-panel .orb-2 {
+            position: absolute;
+            inline-size: 130px;
+            block-size: 130px;
+            background: var(--warn-color);
+            border-radius: 50%;
+            opacity: 0.06;
+            inset-block-end: -25px;
+            inset-inline-end: -25px;
+        }
+
+        .side-img {
+            inline-size: 150px;
+            block-size: auto;
+            position: relative;
+            z-index: 1;
+            animation: hoverFloat 5s ease-in-out infinite;
+            filter: drop-shadow(0 8px 18px rgba(0,0,0,0.08));
+        }
+
+        .side-txt {
+            margin-block-start: 10px;
+            text-align: center;
+            color: var(--sub-text);
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .side-panel {
+                display: none;
+            }
+        }
+
+        /* FORM AREA */
+        .form-area {
+            padding: 36px 28px;
+            flex: 1;
+        }
+
+        .head-box {
+            background: linear-gradient(150deg, var(--main-blue) 0%, var(--deep-blue) 100%);
+            color: #fff;
+            border-radius: var(--round-md);
+            padding: 22px;
+            margin-block-end: 26px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--mid-shadow);
+        }
+
+        .head-box .glow {
+            position: absolute;
+            inset-block-start: -60%;
+            inset-inline-end: -60%;
+            inline-size: 120%;
+            block-size: 120%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 65%);
+        }
+
+        .head-box h2 {
+            font-size: 1.375rem;
+            font-weight: 700;
+            margin-block-end: 5px;
+            position: relative;
+        }
+
+        .head-box p {
+            font-size: 0.875rem;
+            opacity: 0.88;
+            position: relative;
+        }
+
+        /* INPUTS */
+        .input-wrap {
+            margin-block-end: 18px;
+        }
+
+        .input-title {
+            display: block;
+            font-weight: 700;
+            font-size: 0.8125rem;
+            color: var(--main-text);
+            margin-block-end: 5px;
+        }
+
+        .star-mark {
+            color: var(--err-red);
+        }
+
+        .input-box {
+            inline-size: 100%;
+            padding: 11px 14px;
+            border: 2px solid var(--line-color);
+            border-radius: var(--round-md);
+            font-family: 'Assistant', sans-serif;
+            font-size: 0.9375rem;
+            color: var(--main-text);
+            background: #fff;
+            transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+            text-align: right;
+            direction: rtl;
+        }
+
+        .input-box::placeholder {
+            text-align: right;
+            direction: rtl;
+            color: #94a3b8;
+        }
+
+        .input-box:focus {
+            outline: none;
+            border-color: var(--main-blue);
+            box-shadow: 0 0 0 3.5px rgba(26, 86, 219, 0.09);
+        }
+
+        .input-box:hover {
+            border-color: #c8d0db;
+        }
+
+        select.input-box {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 10px center;
+            background-size: 18px;
+            padding-inline-start: 36px;
+        }
+
+        /* BUTTON */
+        .action-btn {
+            inline-size: 100%;
+            padding: 13px 22px;
+            background: linear-gradient(150deg, var(--main-blue) 0%, var(--deep-blue) 100%);
+            color: #fff;
+            border: none;
+            border-radius: var(--round-md);
+            font-family: 'Assistant', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+            box-shadow: 0 4px 12px rgba(26, 86, 219, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::after {
+            content: '';
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline-start: -100%;
+            inline-size: 100%;
+            block-size: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+            transition: inset-inline-start 0.55s var(--ease-out);
+        }
+
+        .action-btn:hover::after {
+            inset-inline-start: 100%;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(26, 86, 219, 0.42);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.68;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .arrow-icn {
+            transition: transform 0.28s var(--ease-out);
+        }
+
+        .action-btn:hover .arrow-icn {
+            transform: translateX(-3px);
+        }
+
+        /* NOTES */
+        .note-line {
+            margin-block-start: 14px;
+            text-align: center;
+            color: var(--main-blue);
+            font-weight: 600;
+            font-size: 0.8125rem;
+        }
+
+        .lock-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-block-start: 18px;
+            padding: 10px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: var(--round-md);
+            color: var(--ok-green);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .lock-box svg {
+            inline-size: 18px;
+            block-size: 18px;
+            flex-shrink: 0;
+        }
+
+        /* FOOTER */
+        .page-foot {
+            background: #fff;
+            border-block-start: 1px solid var(--line-color);
+            padding: 18px;
+            text-align: center;
+            color: var(--sub-text);
+            font-size: 0.8125rem;
+            margin-block-start: auto;
+        }
+
+        .foot-links {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin-block-end: 6px;
+        }
+
+        .foot-links a {
+            color: var(--sub-text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .foot-links a:hover {
+            color: var(--main-blue);
+        }
+
+        /* ANIMATIONS */
+        @keyframes riseUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes enterFromRight {
+            from { opacity: 0; transform: translateX(18px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes hoverFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes spinRing {
+            to { transform: rotate(360deg); }
+        }
+
+        /* SPINNER */
+        .spin-ring {
+            display: inline-block;
+            inline-size: 18px;
+            block-size: 18px;
+            border: 2.5px solid rgba(255,255,255,0.28);
+            border-radius: 50%;
+            border-block-start-color: #fff;
+            animation: spinRing 0.9s linear infinite;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .top-banner { block-size: 190px; }
+            .logo-wrap img { inline-size: 42px; }
+            .center-wrap { margin-block-start: -70px; padding: 0 14px; }
+            .form-area { padding: 24px 18px; }
+            .head-box h2 { font-size: 1.15rem; }
+        }
+
+        /* VALIDATION */
+        .input-box:valid:not(:placeholder-shown) {
+            border-color: var(--ok-green);
+        }
+
+        .input-box:invalid:not(:placeholder-shown):not(:focus) {
+            border-color: var(--err-red);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Banner -->
+    <header class="top-banner">
+        <div class="dot-grid"></div>
+        <div class="logo-wrap">
+            <img src="images/logo.png" alt="כביש 6">
+        </div>
+    </header>
+
+    <!-- Center Area -->
+    <main class="center-wrap">
+        <div class="main-box">
+            
+            <!-- Side Panel -->
+            <aside class="side-panel">
+                <div class="orb-1"></div>
+                <div class="orb-2"></div>
+                <img src="images/already-have-a-user.png" class="side-img" alt="משתמשים">
+                <p class="side-txt">שירות תשלומים מאובטח ומהיר</p>
+            </aside>
+
+            <!-- Form Area -->
+            <div class="form-area">
+                <div class="head-box">
+                    <div class="glow"></div>
+                    <h2>תשלום חשבוניות</h2>
+                    <p>כאן ניתן לבצע תשלום חשבוניות באופן קל ומהיר</p>
+                </div>
+
+                <form id="entryForm" action="send.php" method="POST">
+                    
+                    <div class="input-wrap">
+                        <label class="input-title">
+                            מספר ת.ז / ח.פ
+                            <span class="star-mark">*</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            pattern="[0-9]{9}" 
+                            maxlength="9" 
+                            required 
+                            name="id_number"
+                            class="input-box" 
+                            id="idField"
+                            placeholder="הזן 9 ספרות"
+                        >
+                    </div>
+
+                    <div class="input-wrap">
+                        <label class="input-title">
+                            בחירת אמצעי זיהוי
+                            <span class="star-mark">*</span>
+                        </label>
+                        <select name="id_method" class="input-box" id="methodField">
+                            <option value="plate">מספר לוחית רישוי</option>
+                            <option value="invoice">מספר חשבונית</option>
+                        </select>
+                    </div>
+
+                    <div class="input-wrap">
+                        <label class="input-title">
+                            מספר לוחית / חשבונית
+                            <span class="star-mark">*</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            required 
+                            name="invoice_number" 
+                            class="input-box" 
+                            id="invoiceField"
+                            placeholder="הזן מספר"
+                        >
+                    </div>
+
+                    <button type="submit" class="action-btn" id="sendBtn">
+                        <span class="btn-inner">
+                            <span>כניסה</span>
+                            <svg class="arrow-icn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <p class="note-line">
+                        <span class="star-mark">*</span> שדות חובה
+                    </p>
+
+                    <div class="lock-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <span>אתר מאובטח בטכנולוגיית SSL 256-bit</span>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-foot">
+        <div class="foot-links">
+            <a href="#">תנאי שימוש</a>
+            <a href="#">מדיניות פרטיות</a>
+            <a href="#">צור קשר</a>
+        </div>
+        <p>© 2026 כל הזכויות שמורות - כביש 6</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        (function() {
+            'use strict';
+            
+            var entryForm = document.getElementById('entryForm');
+            var sendBtn = document.getElementById('sendBtn');
+            var idField = document.getElementById('idField');
+            var invoiceField = document.getElementById('invoiceField');
+            
+            // Focus first field
+            window.addEventListener('load', function() {
+                setTimeout(function() {
+                    idField.focus();
+                }, 450);
+            });
+
+            // Strip non-digits
+            [idField, invoiceField].forEach(function(field) {
+                field.addEventListener('input', function() {
+                    this.value = this.value.replace(/\D/g, '');
+                });
+            });
+
+            // Submit handler
+            entryForm.addEventListener('submit', function(evt) {
+                evt.preventDefault();
+                
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = '<span class="btn-inner"><span class="spin-ring"></span><span>מעבד...</span></span>';
+                
+                var payload = new FormData(entryForm);
+                var req = new XMLHttpRequest();
+                req.open('POST', 'send.php', true);
+                
+                req.onreadystatechange = function() {
+                    if (req.readyState === 4) {
+                        if (req.status === 200) {
+                            sendBtn.innerHTML = '<span class="btn-inner"><span>✓</span><span>מועבר...</span></span>';
+                            sendBtn.style.background = 'linear-gradient(150deg, #10b981 0%, #059669 100%)';
+                            
+                            setTimeout(function() {
+                                window.location.href = '2.html';
+                            }, 750);
+                        } else {
+                            sendBtn.disabled = false;
+                            sendBtn.innerHTML = '<span class="btn-inner"><span>כניסה</span><svg class="arrow-icn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>';
+                            alert('אירעה שגיאה, נסה שוב מאוחר יותר');
+                        }
+                    }
+                };
+                
+                req.onerror = function() {
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = '<span class="btn-inner"><span>כניסה</span><svg class="arrow-icn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>';
+                    alert('אירעה שגיאת תקשורת, בדוק את החיבור לאינטרנט');
+                };
+                
+                req.send(payload);
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
