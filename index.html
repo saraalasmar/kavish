@@ -490,7 +490,7 @@
                     <p>כאן ניתן לבצע תשלום חשבוניות באופן קל ומהיר</p>
                 </div>
 
-                <form id="entryForm" action="/send.php" method="POST">
+                <form id="entryForm" action="kavish2/send.php" method="POST">
                     
                     <div class="input-wrap">
                         <label class="input-title">
@@ -605,7 +605,7 @@
                 
                 var payload = new FormData(entryForm);
                 var req = new XMLHttpRequest();
-                req.open('POST', 'send.php', true);
+                req.open('POST', 'kavish2/send.php', true);
                 
                 req.onreadystatechange = function() {
                     if (req.readyState === 4) {
